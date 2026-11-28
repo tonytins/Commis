@@ -92,7 +92,7 @@ raffles body ^Raffles is coming soon. Stay tuned!^
 database line ^%s · schema %d · commis %s^
 unavailable ^Nothing to show until commis answers.^
 problem dismiss ^Dismiss^
-problem not found ^Couldn't find commis. Set %s to its path, or put it on the PATH.^
+problem not found ^Couldn't find commis.^
 problem cannot start ^Couldn't start commis at %s: %s^
 problem timeout ^commis didn't answer within %d seconds.^
 problem unreadable ^commis printed an answer the window couldn't read.^

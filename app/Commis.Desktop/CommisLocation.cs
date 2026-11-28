@@ -6,9 +6,6 @@ namespace Commis.Desktop;
 /// </summary>
 internal static class CommisLocation
 {
-    /// <summary>The environment variable that names commis, ahead of anywhere the window looks.</summary>
-    internal const string Variable = "COMMIS";
-
     /// <summary>The program's file name on this system.</summary>
     internal static string FileName => OperatingSystem.IsWindows() ? "commis.exe" : "commis";
 
@@ -17,17 +14,12 @@ internal static class CommisLocation
     private const int FoldersUp = 8;
 
     /// <summary>
-    /// Where commis is: <see cref="Variable"/> when it's set; beside the window, as a package puts it; a SwiftPM build
+    /// Where commis is: beside the window, as a package puts it; a SwiftPM build
     /// in a Commis checkout the window runs from, the newer of its release and debug builds; or on the <c>PATH</c>.
     /// </summary>
     /// <returns>The path, or <see langword="null"/> when it's nowhere.</returns>
-    internal static string? Find(string? named, string baseDirectory, string? searchPath)
+    internal static string? Find(string baseDirectory, string? searchPath)
     {
-        if (!string.IsNullOrWhiteSpace(named))
-        {
-            return named;
-        }
-
         var beside = Path.Combine(baseDirectory, FileName);
         if (File.Exists(beside))
         {
@@ -62,5 +54,5 @@ internal static class CommisLocation
 
     /// <summary>Where commis is for this process, from its environment.</summary>
     internal static string? Find() =>
-        Find(Environment.GetEnvironmentVariable(Variable), AppContext.BaseDirectory, Environment.GetEnvironmentVariable("PATH"));
+        Find(AppContext.BaseDirectory, Environment.GetEnvironmentVariable("PATH"));
 }

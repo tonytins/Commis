@@ -1,6 +1,4 @@
-# Commis (Working Title)
-
-> This is currently being rewritten in Swift. For the original Rust versions, see the `rust/alpha2` and `rust/alpha1` branches. 
+# Commis
 
 Commis (formerly Commission Database, `cdb`) is a command line application for keeping track of commissions, YCH transactions, and art raffles. Records are stored in a local SQLite database and can be exported to CSV for further use in a spreadsheet program.
 
@@ -28,7 +26,7 @@ dotnet run --project app/Commis.Desktop
 
 Run its tests with `dotnet test --solution app/Commis.slnx`.
 
-The window looks for `commis` in this order: the `COMMIS` environment variable, beside the window's own executable, a `.build/release` or `.build/debug` build in the checkout it runs from (whichever is newer), then your `PATH`.
+The window looks for `commis` in this order: beside the window's own executable, a `.build/release` or `.build/debug` build in the checkout it runs from (whichever is newer), then your `PATH`.
 
 ## Usage
 

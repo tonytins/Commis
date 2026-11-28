@@ -160,7 +160,7 @@ public sealed partial class MainWindow : Window
     {
         if (client is null)
         {
-            ShowProblem(text.Get(TextKeys.ProblemNotFound, CommisLocation.Variable));
+            ShowProblem(text.Get(TextKeys.ProblemNotFound));
             return;
         }
 
